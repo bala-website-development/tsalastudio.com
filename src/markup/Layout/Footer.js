@@ -115,8 +115,8 @@ class Footer extends Component {
                 {" "}
                 <span>
                   Developed/Maintained by{" "}
-                  <a href="https://www.theuniquecreations.com" className="font-weight-bold" target="blank">
-                    theuniquecreations
+                  <a href="https://theuniquecreations.com" className="font-weight-bold text-white" target="blank">
+                    theuniquecreations/SSN Digital Media
                   </a>{" "}
                   <div>Copyright © {new Date().getFullYear()} Unique Creations. All rights are reserved.</div>
                 </span>{" "}
@@ -125,7 +125,7 @@ class Footer extends Component {
                 <div className="widget-link">
                   <ul>
                     <li>
-                      <a href="https://www.theuniquecreations.com/contact" className="font-weight-light" target="blank">
+                      <a href="https://theuniquecreations.com/contact" className="font-weight-light" target="blank">
                         Contact us
                       </a>{" "}
                     </li>
