@@ -32,6 +32,58 @@
 
   </head>
   <body>
+    <!-- Moved notice: this old site now lives at old.tsalastudio.com -->
+    <style>
+      #tsala-moved { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.6); font-family: Arial, Helvetica, sans-serif; }
+      #tsala-moved .box { background: #fff; max-width: 440px; width: 100%; border-radius: 12px; padding: 32px 28px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+      #tsala-moved h2 { margin: 0 0 12px; font-size: 24px; color: #222; }
+      #tsala-moved p { margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: #555; }
+      #tsala-moved .go { display: inline-block; background: #2994ae; color: #fff; text-decoration: none; font-weight: bold; padding: 12px 28px; border-radius: 6px; font-size: 16px; }
+      #tsala-moved .go:hover { background: #217a90; color: #fff; }
+      #tsala-moved .note { margin: 16px 0 0; font-size: 13px; color: #888; }
+      #tsala-moved .stay { background: none; border: 0; color: #888; text-decoration: underline; cursor: pointer; font-size: 13px; padding: 0; }
+    </style>
+    <div id="tsala-moved" role="dialog" aria-modal="true" aria-labelledby="tsala-moved-title">
+      <div class="box">
+        <h2 id="tsala-moved-title">We have moved!</h2>
+        <p>Tsala Quilting Studio has a new website. Courses, workshops and our shop are all there.</p>
+        <a class="go" id="tsala-moved-go" href="https://www.tsalastudio.com/">Go to our new website</a>
+        <p class="note">Taking you there in <span id="tsala-moved-count">10</span> seconds. <button type="button" class="stay" id="tsala-moved-stay">Stay on the old site</button></p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var NEW_SITE = "https://www.tsalastudio.com";
+        var exact = {
+          "/about": "/about", "/about-us": "/about", "/team": "/about",
+          "/hobby-classes": "/courses", "/our-services": "/courses", "/calendar": "/workshops",
+          "/booking": "/rent-out-studio", "/contact": "/contact", "/faq": "/contact",
+          "/blog": "/blog", "/shop": "/shop", "/shop-sidebar": "/shop", "/shop-wishlist": "/shop",
+          "/shop-cart": "/shop/cart", "/shop-checkout": "/shop/checkout",
+          "/shop-login": "/login", "/shop-register": "/register",
+          "/myprofile": "/shop/profile", "/orderhistory": "/shop/orders",
+          "/termsandcondition": "/terms-conditions"
+        };
+        var path = window.location.pathname.replace(/\/+$/, "") || "/";
+        var target = exact[path] || "/";
+        if (/^\/shop-product-details\/[^/]+$/.test(path)) target = path; // the new site finds the product
+        else if (/^\/blog/.test(path)) target = "/blog";
+        var url = NEW_SITE + target;
+        document.getElementById("tsala-moved-go").href = url;
+
+        var seconds = 10;
+        var counter = document.getElementById("tsala-moved-count");
+        var timer = setInterval(function () {
+          seconds -= 1;
+          counter.textContent = seconds;
+          if (seconds <= 0) { clearInterval(timer); window.location.href = url; }
+        }, 1000);
+        document.getElementById("tsala-moved-stay").onclick = function () {
+          clearInterval(timer);
+          document.getElementById("tsala-moved").style.display = "none";
+        };
+      })();
+    </script>
     <noscript>Tsala Quilting Studio - Online Store - Bengaluru</noscript>
     <div id="root"></div>
     <!--
